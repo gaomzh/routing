@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: routing-simple-test
+server:
+  port: 8890
+
+# GraphHopper配置 - 简单测试模式
+graphhopper:
+  graph-cache-location: routing-graph-cache-simple
+  datareader:
+    file: china
+  shp-file: E:/项目/数据处理/北京项目/道路/道路.shp
+  use-shp: true
+
+# 日志配置
+logging:
+  level:
+    com.tiandiyuntu.mapserver: DEBUG
+    com.graphhopper: INFO 

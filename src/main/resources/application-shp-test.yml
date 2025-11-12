@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: routing-shp-test
+server:
+  port: 8889
+
+# GraphHopper配置 - SHP测试模式
+graphhopper:
+  graph-cache-location: routing-graph-cache-shp # 图数据缓存位置
+  datareader:
+    file: china # OSM数据文件路径（备用）
+  shp-file: E:/项目/数据处理/北京项目/道路/道路.shp # SHP文件路径
+  use-shp: true # 设置为true时使用SHP文件，否则使用OSM文件
+
+# 日志配置
+logging:
+  level:
+    com.tiandiyuntu.mapserver: DEBUG
+    com.graphhopper: INFO
+    org.geotools: INFO 

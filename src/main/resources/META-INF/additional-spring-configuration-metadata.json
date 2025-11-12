@@ -1,0 +1,16 @@
+{"properties": [
+  {
+    "name": "data.osm",
+    "type": "java.lang.String",
+    "description": "OSM数据位置'"
+  },
+  {
+    "name": "data.use",
+    "type": "java.lang.String",
+    "description": "使用哪种数据，shp/osm"
+  },{
+	    "name": "data.shp",
+	    "type": "java.lang.String",
+	    "description": "SHP文件地址"
+	  }
+]}
