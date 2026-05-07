@@ -87,3 +87,34 @@ GET /route?points=116.3,39.9,116.4,39.95&profile=car
 ### 自定义路由配置
 
 可以在`GraphHopperService`中添加新的路由配置文件，例如步行、自行车等。
+
+
+# 2026年4月29日最新修改
+## 1、只支持post请求，请求参数放在body中，如：
+```
+{
+    "points":"31.170772126334057,30.058281048469283,31.3511006020392,30.02234720505484", //起始点和途径点都放在一起。
+    "avoidPolygon":{  //避让区域，需要将点或者线转换成面，这是一个geojson
+        "type": "FeatureCollection",
+        "features": [{
+            "type": "Feature",
+            "id": "custom1",
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [31.242693, 30.051457],
+                        [31.246276, 30.051494],
+                        [31.245933, 30.048977],
+                        [31.242972, 30.048643],
+                        [31.242693, 30.051457]
+                    ]
+                ]
+            }
+        }]
+    },
+    "locale":"cn",  //设置返回语言
+    "vehicleType":"car",  //设定类型car,foot,bike
+    "algorithm":"alternative_route" //设定算法 alternative_route，astarbi，astar，dijkstra_one_to_many，dijkstrabi，dijkstra
+}
+```

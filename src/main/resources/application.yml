@@ -6,9 +6,9 @@ server:
 
 # GraphHopper配置
 graphhopper:
-  graph-cache-location: routing-graph-cache2 # 图数据缓存位置
+  #graph-cache-location: E:/workspace/routing/routing-graph-cache # 图数据缓存位置
+  graph-cache-location: ./cache
   # 在GraphHopper 8.0中，datareader.file替代了osmreader.osm
   datareader:
-    file: china # OSM数据文件路径
-  shp-file: E:/项目/数据处理/北京项目/道路/道路.shp # SHP文件路径
-  use-shp: true # 设置为true时使用SHP文件，否则使用OSM文件
+    #file: E:/迅雷下载/africa-260425.osm.pbf # OSM数据文件路径
+    file: E:\项目\数据处理\非洲及中东\all.osm.pbf

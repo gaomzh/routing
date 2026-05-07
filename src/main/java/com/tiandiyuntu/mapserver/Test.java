@@ -27,7 +27,7 @@ public class Test {
 		hopper.setOSMFile(filePath);
 		hopper.setGraphHopperLocation("target/routing-graph-cache");
 
-		hopper.setProfiles(new Profile("car").setVehicle("car").setTurnCosts(false));
+		hopper.setProfiles(new Profile("car"));
 
 		hopper.getCHPreparationHandler().setCHProfiles(new CHProfile("car"));
 

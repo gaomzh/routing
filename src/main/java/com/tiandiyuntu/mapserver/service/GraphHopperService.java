@@ -5,6 +5,11 @@ import java.util.List;
 
 import javax.annotation.PostConstruct;
 
+import com.graphhopper.GraphHopperConfig;
+import com.graphhopper.json.Statement;
+import com.graphhopper.util.CustomModel;
+import com.graphhopper.util.GHUtility;
+import com.graphhopper.util.TurnCostsConfig;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -43,8 +48,8 @@ public class GraphHopperService {
 	public void init() {
 		try {
 			System.out.println("=== 开始初始化GraphHopper ===");
-			System.out.println("使用SHP文件: " + useShp);
-			System.out.println("SHP文件路径: " + shpFile);
+			//System.out.println("使用SHP文件: " + useShp);
+			//System.out.println("SHP文件路径: " + shpFile);
 			System.out.println("OSM文件路径: " + osmFile);
 			System.out.println("缓存位置: " + graphCacheLocation);
 			
@@ -78,8 +83,9 @@ public class GraphHopperService {
 		hopper.setGraphHopperLocation(graphCacheLocation);
 		hopper.setOSMFile(osmFile);
 
-		// see docs/core/profiles.md to learn more about profiles
-        hopper.setProfiles(new Profile("car").setVehicle("car").setTurnCosts(false));
+
+		hopper.setEncodedValuesString("car_access, car_average_speed, road_access, road_environment, max_speed, ferry_speed");
+		hopper.setProfiles(new Profile("car").setCustomModel(GHUtility.loadCustomModelFromJar("car.json")));
 
         // this enables speed mode for the profile we called car
         hopper.getCHPreparationHandler().setCHProfiles(new CHProfile("car"));
@@ -104,7 +110,7 @@ public class GraphHopperService {
 		customHopper.setSHPFile(shpFile);
 
 		// 设置配置文件
-		customHopper.setProfiles(new Profile("car").setVehicle("car").setWeighting("fastest").setTurnCosts(false));
+		hopper.setProfiles(new Profile("car").setCustomModel(GHUtility.loadCustomModelFromJar("car.json")));
 		customHopper.getCHPreparationHandler().setCHProfiles(new CHProfile("car"));
 
 		// 设置SHP文件导入器
@@ -164,7 +170,6 @@ public class GraphHopperService {
 
 	/**
 	 * 获取GraphHopper实例
-	 * 
 	 * @return GraphHopper实例
 	 */
 	public GraphHopper getHopper() {
